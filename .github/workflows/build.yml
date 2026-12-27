@@ -18,11 +18,17 @@ jobs:
           gradle-version: "8.9"
       - name: Build
         run: |
-          unzip -o KiBoard-android.zip
+          # ambil zip dengan versi paling tinggi
+          ZIP=$(ls KiBoard-android-v*.zip | sort -V | tail -n 1)
+          VER=${ZIP#KiBoard-android-v}
+          VER=${VER%.zip}
+          VER=${VER%% *}
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          unzip -o "$ZIP"
           cd KiBoard-android
-          gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../KiBoard.apk
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "../KiBoard-v$VER.apk"
       - name: Rilis
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v4.8.${{ github.run_number }}" KiBoard.apk --title "KiBoard v4.8.${{ github.run_number }}" --notes "KiBoard buat Android"
+        run: gh release create "v$VER.${{ github.run_number }}" "KiBoard-v$VER.apk" --latest --title "KiBoard v$VER" --notes "KiBoard buat Android"
