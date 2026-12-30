@@ -4,7 +4,7 @@
 
 # KiBoard
 
-**An iOS-style keyboard for Android, with a see-through glass effect.**
+**An iOS-style keyboard for Android, with a see-through glass effect. (80% vibecoded with claude ai slopmaxx)**
 
 Version 6.0 · Android 8.0 or newer · Made by **Adhxy ★**
 
