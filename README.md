@@ -4,7 +4,7 @@
 
 # KiBoard
 
-**Keyboard Android bergaya iOS, lengkap dengan efek kaca tembus pandang.**
+**Keyboard Android bergaya iOS, lengkap dengan efek kaca tembus pandang. (80% vibecoded with claude)**
 
 Versi 6.0 · Android 8.0 ke atas · Dibuat oleh **Adhxy ★**
 
