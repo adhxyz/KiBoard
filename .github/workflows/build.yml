@@ -42,8 +42,11 @@ jobs:
           FLAG=--latest
           if grep -q "Version $VER BETA" KiBoard-android/app/src/main/assets/home.html; then FLAG=--prerelease; fi
           # satu versi = satu rilis: kalau sudah ada, APK-nya diganti aja
+          NOTES=KiBoard-android/CHANGELOG.md
+          [ -f "$NOTES" ] || { echo "KiBoard buat Android" > notes.md; NOTES=notes.md; }
           if gh release view "v$VER" >/dev/null 2>&1; then
             gh release upload "v$VER" "KiBoard-v$VER.apk" --clobber
+            gh release edit "v$VER" --notes-file "$NOTES"
           else
-            gh release create "v$VER" "KiBoard-v$VER.apk" $FLAG --title "KiBoard v$VER" --notes "KiBoard buat Android"
+            gh release create "v$VER" "KiBoard-v$VER.apk" $FLAG --title "KiBoard v$VER" --notes-file "$NOTES"
           fi
