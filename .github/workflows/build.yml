@@ -2,6 +2,11 @@ name: Build APK
 on:
   workflow_dispatch:
   push:
+    # cuma jalan kalau zip-nya yang berubah, bukan README dll
+    paths: ["KiBoard-android-v*.zip", ".github/workflows/build.yml"]
+concurrency:
+  group: rilis
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -31,4 +36,14 @@ jobs:
       - name: Rilis
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v$VER.${{ github.run_number }}" "KiBoard-v$VER.apk" --latest --title "KiBoard v$VER" --notes "KiBoard buat Android"
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # zip yang ada tulisan BETA otomatis jadi pre-release
+          FLAG=--latest
+          if grep -q "Version $VER BETA" KiBoard-android/app/src/main/assets/home.html; then FLAG=--prerelease; fi
+          # satu versi = satu rilis: kalau sudah ada, APK-nya diganti aja
+          if gh release view "v$VER" >/dev/null 2>&1; then
+            gh release upload "v$VER" "KiBoard-v$VER.apk" --clobber
+          else
+            gh release create "v$VER" "KiBoard-v$VER.apk" $FLAG --title "KiBoard v$VER" --notes "KiBoard buat Android"
+          fi
